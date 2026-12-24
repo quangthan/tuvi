@@ -9,3 +9,7 @@ a{color:var(--accent)}
 .muted{color:var(--muted)}
 .icon{width:72px;height:72px;border-radius:16px;display:block;margin-bottom:1.25rem}
 hr{border:0;border-top:1px solid var(--line);margin:3rem 0}
+h3{font-size:1.05rem;margin:1.75rem 0 .5rem}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.45rem .75rem .45rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+tbody th{font-weight:400;color:var(--muted);width:38%}
