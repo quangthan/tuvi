@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Định dạng file .tuvi để trao đổi lá số tử vi – Chợ Tử Vi</title>
+<meta name="description" content="Mô tả file .tuvi: một lá số tử vi viết bằng JSON, gồm họ tên, giới tính, ngày giờ sinh và tùy chọn an sao. Có file ví dụ và bảng các trường.">
+<link rel="canonical" href="https://tuvi.quangthan.com/dinh-dang-tuvi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chợ Tử Vi">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Định dạng file .tuvi để trao đổi lá số tử vi – Chợ Tử Vi">
+<meta property="og:description" content="Mô tả file .tuvi: một lá số tử vi viết bằng JSON, gồm họ tên, giới tính, ngày giờ sinh và tùy chọn an sao. Có file ví dụ và bảng các trường.">
+<meta property="og:url" content="https://tuvi.quangthan.com/dinh-dang-tuvi/">
+<meta property="og:image" content="https://tuvi.quangthan.com/icon.png">
+<meta name="apple-itunes-app" content="app-id=6851617838">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<style>pre{overflow-x:auto;padding:1rem;border:1px solid var(--line);border-radius:12px;font-size:.85em;line-height:1.5}code{font-size:.9em}</style>
+</head>
+<body>
+<main>
+<p><a href="/">Chợ Tử Vi</a> · <a href="/kien-thuc/">Kiến thức tử vi</a></p>
+<h1>Định dạng file .tuvi</h1>
+<p>File <code>.tuvi</code> chứa một lá số tử vi để gửi từ máy này sang máy khác. Ứng dụng Chợ Tử Vi tạo và mở được file này từ phiên bản 1.4.0.</p>
+<p>Ai cũng được dùng định dạng này miễn phí trong phần mềm của mình, không cần xin phép.</p>
+<h2>File ví dụ</h2>
+<p>Nội dung file là JSON, mã hóa UTF-8, lớn nhất 64 KB.</p>
+<pre>{
+  &quot;format&quot;: &quot;tuvi-chart&quot;,
+  &quot;version&quot;: 1,
+  &quot;chart&quot;: {
+    &quot;id&quot;: &quot;vi-du-1&quot;,
+    &quot;name&quot;: &quot;Nguyễn Văn An&quot;,
+    &quot;male&quot;: true,
+    &quot;isLunar&quot;: false,
+    &quot;leapMonth&quot;: false,
+    &quot;day&quot;: 25,
+    &quot;month&quot;: 8,
+    &quot;year&quot;: 1990,
+    &quot;hourSlot&quot;: 3,
+    &quot;options&quot;: {
+      &quot;splitLeapMonth&quot;: false,
+      &quot;canhDongKhoa&quot;: false
+    }
+  }
+}</pre>
+<p>File này cho lá số sinh ngày 6/7/1990 âm lịch, năm Canh Ngọ, cung Mệnh tại Tỵ có Tử Vi, Thất Sát. Bạn có thể dùng nó để kiểm tra phần mềm của mình.</p>
+<h2>Các trường</h2>
+<table>
+<thead><tr><th scope="col">Trường</th><th scope="col">Giá trị</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>format</code></th><td>Luôn là <code>tuvi-chart</code>.<br><span class="muted">Chuỗi. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>version</code></th><td>Phiên bản định dạng, hiện là <code>1</code>.<br><span class="muted">Số nguyên. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart</code></th><td>Thông tin của lá số, gồm các trường dưới đây.<br><span class="muted">Đối tượng. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>id</code></th><td>Mã riêng của lá số: 1 tới 64 chữ cái không dấu, chữ số, dấu <code>-</code> hoặc <code>_</code>. Gửi lại cùng một lá số thì giữ nguyên mã.<br><span class="muted">Chuỗi. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>name</code></th><td>Họ tên.<br><span class="muted">Chuỗi. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>male</code></th><td><code>true</code> là nam, <code>false</code> là nữ.<br><span class="muted">Đúng/sai. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>isLunar</code></th><td><code>true</code> nếu ngày sinh ghi theo âm lịch, <code>false</code> nếu theo dương lịch.<br><span class="muted">Đúng/sai. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>leapMonth</code></th><td><code>true</code> nếu sinh trong tháng nhuận. Chỉ dùng với âm lịch.<br><span class="muted">Đúng/sai. Không bắt buộc, mặc định false.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>day</code></th><td>Ngày sinh. Ngày phải có thật trong loại lịch đã chọn.<br><span class="muted">Số nguyên. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>month</code></th><td>Tháng sinh, từ 1 tới 12.<br><span class="muted">Số nguyên. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>year</code></th><td>Năm sinh, từ 1900 tới 2100.<br><span class="muted">Số nguyên. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>hourSlot</code></th><td>Giờ sinh, từ 0 tới 12 theo <a href="#gio-sinh">bảng giờ sinh</a>.<br><span class="muted">Số nguyên. Bắt buộc.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>options</code></th><td>Tùy chọn an sao theo trường phái.<br><span class="muted">Đối tượng. Không bắt buộc, mặc định như hai dòng dưới.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>options.<wbr>splitLeapMonth</code></th><td><code>true</code>: sinh sau ngày 15 tháng nhuận thì an sao theo tháng kế tiếp.<br><span class="muted">Đúng/sai. Không bắt buộc, mặc định false.</span></td></tr>
+<tr><th scope="row"><code>chart.<wbr>options.<wbr>canhDongKhoa</code></th><td><code>true</code>: can Canh có Thiên Đồng hóa Khoa, Thái Âm hóa Kỵ. <code>false</code>: ngược lại.<br><span class="muted">Đúng/sai. Không bắt buộc, mặc định false.</span></td></tr>
+</tbody>
+</table>
+<h2 id="gio-sinh">Bảng giờ sinh</h2>
+<table>
+<thead><tr><th scope="col">hourSlot</th><th scope="col">Giờ</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>Tý (00:00 – 00:59)</td></tr>
+<tr><th scope="row">1</th><td>Sửu (01:00 – 02:59)</td></tr>
+<tr><th scope="row">2</th><td>Dần (03:00 – 04:59)</td></tr>
+<tr><th scope="row">3</th><td>Mão (05:00 – 06:59)</td></tr>
+<tr><th scope="row">4</th><td>Thìn (07:00 – 08:59)</td></tr>
+<tr><th scope="row">5</th><td>Tỵ (09:00 – 10:59)</td></tr>
+<tr><th scope="row">6</th><td>Ngọ (11:00 – 12:59)</td></tr>
+<tr><th scope="row">7</th><td>Mùi (13:00 – 14:59)</td></tr>
+<tr><th scope="row">8</th><td>Thân (15:00 – 16:59)</td></tr>
+<tr><th scope="row">9</th><td>Dậu (17:00 – 18:59)</td></tr>
+<tr><th scope="row">10</th><td>Tuất (19:00 – 20:59)</td></tr>
+<tr><th scope="row">11</th><td>Hợi (21:00 – 22:59)</td></tr>
+<tr><th scope="row">12</th><td>Tý (23:00 – 23:59)</td></tr>
+</tbody>
+</table>
+<p>Giờ Tý chia làm hai vì ngày âm lịch bắt đầu từ 23 giờ. Với giá trị 12, hãy ghi ngày theo giấy tờ; phần mềm đọc file sẽ an sao theo ngày hôm sau.</p>
+<h2>Khi đọc file</h2>
+<ul>
+<li>File không chứa vị trí sao. Phần mềm đọc tự an sao từ ngày giờ sinh và tùy chọn an sao.</li>
+<li>Hãy bỏ qua trường lạ, để file có thêm thông tin vẫn mở được.</li>
+<li>Hãy từ chối file có <code>version</code> lớn hơn bản bạn hỗ trợ, và báo người dùng cập nhật.</li>
+<li>Hãy kiểm tra mọi giá trị trước khi dùng, vì file có thể tới từ người lạ.</li>
+</ul>
+<h2>Quyền riêng tư</h2>
+<p>File không mã hóa và có thông tin cá nhân: họ tên, giới tính, ngày giờ sinh. Ai nhận được file cũng đọc được, nên hãy nhắc người dùng trước khi gửi.</p>
+<hr>
+<h2>Xem trên lá số của bạn</h2>
+<p>Ứng dụng Chợ Tử Vi lập lá số theo ngày giờ sinh và giải thích từng cung, từng sao. Bạn không cần tài khoản. <a href="https://apps.apple.com/app/id6851617838">Tải trên App Store</a> hoặc <a href="https://play.google.com/store/apps/details?id=com.quangthan.tuvi">tải trên Google Play</a>.</p>
+<p class="muted">Nội dung mang tính tham khảo văn hóa, không thay cho tư vấn y tế, pháp lý hay tài chính.</p>
+</main>
+</body>
+</html>
